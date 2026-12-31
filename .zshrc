@@ -1,5 +1,5 @@
 # ==============================================================================
-# .zshrc - 開発者向けターミナル環境設定 (更新日：2026-03-09)
+# .zshrc - 開発者向けターミナル環境設定 (更新日：2026-12-31)
 # ==============================================================================
 
 # --- 1. シェル基本設定 ---
@@ -58,3 +58,10 @@ eval "$(rbenv init -)"
 # nodenv: Node.jsのバージョン管理を自動初期化
 export PATH="$HOME/.nodenv/bin:$PATH"
 eval "$(nodenv init -)"
+
+# Added by Antigravity IDE
+# 【設計意図】固定パスを避け、CLIが存在する環境でのみ PATH に追加して複数PC共有時の破綻を防ぐ
+ANTIGRAVITY_BIN="$HOME/.antigravity-ide/antigravity-ide/bin"
+if [ -d "$ANTIGRAVITY_BIN" ]; then
+    export PATH="$ANTIGRAVITY_BIN:$PATH"
+fi
